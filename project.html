@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smart Marriage Invitation</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+    .container {
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      padding: 30px;
+      max-width: 400px;
+      width: 90%;
+      text-align: center;
+      display: none;
+      opacity: 0;
+      transform: translateY(40px) scale(0.9);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      z-index: 1;
+    }
+    .container.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    h1 { color: #e91e63; }
+    button {
+      background: #e91e63;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 5px;
+      font-size: 16px;
+      transition: transform 0.3s ease, background-color 0.3s ease;
+      z-index: 1;
+    }
+    button:hover {
+      background-color: #c2185b;
+      transform: scale(1.08) rotate(-1deg);
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    .countdown {
+      font-size: 18px;
+      font-weight: bold;
+      color: #e91e63;
+      margin-top: 20px;
+      animation: pulse 1.5s infinite alternate;
+    }
+    @keyframes pulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.1); }
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      opacity: 0;
+      animation: fadeInUp 0.8s forwards;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Main Choice -->
+  <div class="container active" id="main-choice">
+    <h1>💍 You Are Invited</h1>
+    <p>Select how you want to log in:</p>
+    <button onclick="showGuestLogin()">Guest Login</button>
+    <button onclick="showAdminLogin()">Admin Login</button>
+  </div>
+
+  <!-- Guest Login -->
+  <div class="container" id="guest-login">
+    <h1>Guest Login</h1>
+    <form id="guestForm">
+      <input type="text" id="gName" placeholder="Enter your name" required />
+      <input type="email" id="gEmail" placeholder="Enter your email" required />
+      <button type="submit">View Invitation</button>
+    </form>
+    <button onclick="goHome()">Back</button>
+  </div>
+
+  <!-- Invitation -->
+  <div class="container" id="invitation">
+    <h1>💖 Wedding Invitation</h1>
+    <p id="guestName"></p>
+    <p>We are delighted to invite you to the wedding of</p>
+    <h2>✨ Pruthvi & Anu ✨</h2>
+    <p>📅 Date: 15th December 2025</p>
+    <p>📍 Venue: faluknama palace, Hyderabad</p>
+    <div class="countdown" id="countdown">Calculating...</div>
+    <button onclick="goHome()">Back</button>
+  </div>
+
+  <!-- Admin Login -->
+  <div class="container" id="admin-login">
+    <h1>🔑 Admin Login</h1>
+    <input type="password" id="adminPass" placeholder="Enter Admin Password" />
+    <button onclick="adminLogin()">Login</button>
+    <button onclick="goHome()">Back</button>
+  </div>
+
+  <!-- Admin Dashboard -->
+  <div class="container" id="admin-dashboard">
+    <h1>👥 Guest List</h1>
+    <ul id="guestList"></ul>
+    <button onclick="goHome()">Logout</button>
+  </div>
+
+  <script>
+    const ADMIN_PASSWORD = "admin123";
+    const guestForm = document.getElementById('guestForm');
+    const guestNameDisplay = document.getElementById('guestName');
+    const countdown = document.getElementById('countdown');
+    const guestList = document.getElementById('guestList');
+
+    function hideAll() {
+      document.querySelectorAll('.container').forEach(c => {
+        c.classList.remove('active');
+        setTimeout(() => { c.style.display = 'none'; }, 600);
+      });
+    }
+    function showContainer(id) {
+      hideAll();
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        el.style.display = 'block';
+        setTimeout(() => el.classList.add('active'), 10);
+      }, 600);
+    }
+    function goHome() { showContainer('main-choice'); }
+    function showGuestLogin() { showContainer('guest-login'); }
+    function showAdminLogin() { showContainer('admin-login'); }
+
+    guestForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('gName').value.trim();
+      const email = document.getElementById('gEmail').value.trim().toLowerCase();
+      if (!name || !email) return;
+      let guests = JSON.parse(localStorage.getItem('guests')) || [];
+      const index = guests.findIndex(g => g.email === email);
+      if (index >= 0) {
+        guests[index] = { name, email, time: new Date().toLocaleString() };
+      } else {
+        guests.push({ name, email, time: new Date().toLocaleString() });
+      }
+      localStorage.setItem('guests', JSON.stringify(guests));
+      guestNameDisplay.textContent = `Welcome, ${name}!`;
+      showContainer('invitation');
+      startCountdown();
+    });
+
+    function startCountdown() {
+      const weddingDate = new Date("December 15, 2025 10:00:00").getTime();
+      const interval = setInterval(() => {
+        const now = new Date().getTime();
+        const diff = weddingDate - now;
+        if (diff < 0) {
+          countdown.textContent = "The big day has arrived! 🎉";
+          clearInterval(interval);
+          return;
+        }
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((diff % (1000 * 60)) / 1000);
+        countdown.textContent = `Time left: ${d}d ${h}h ${m}m ${s}s`;
+      }, 1000);
+    }
+
+    function adminLogin() {
+      const pass = document.getElementById('adminPass').value;
+      if (pass === ADMIN_PASSWORD) {
+        showGuestList();
+        showContainer('admin-dashboard');
+      } else {
+        alert("Incorrect password!");
+      }
+    }
+
+    function showGuestList() {
+      guestList.innerHTML = '';
+      const guests = JSON.parse(localStorage.getItem('guests')) || [];
+      if (guests.length === 0) {
+        guestList.innerHTML = '<li>No guests have viewed the invitation yet.</li>';
+      } else {
+        guests.forEach((g, i) => {
+          const li = document.createElement('li');
+          li.style.animationDelay = `${i * 0.15}s`;
+          li.textContent = `${g.name} (${g.email}) - Viewed at ${g.time}`;
+          guestList.appendChild(li);
+        });
+      }
+    }
+  </script>
+</body>
+</html>

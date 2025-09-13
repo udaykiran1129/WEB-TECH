@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Points Table</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #e0f7fa, #e1bee7);
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            font-size: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 65%;
+            margin: 0 auto;
+            border-collapse: collapse;
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: white;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        thead th {
+            background-color: #512da8;
+            color: #fff;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f3e5f5;
+        }
+
+        tbody tr:hover {
+            background-color: #b2ebf2;
+            cursor: pointer;
+        }
+
+        #a {
+            background-color: #4caf50;
+            color: white;
+            font-weight: bold;
+        }
+
+        #b {
+            background-color: #ff7043;
+            color: white;
+            font-weight: bold;
+        }
+
+        tfoot td {
+            font-weight: bold;
+            background-color: #512da8;
+            color: white;
+        }
+
+        caption {
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Score Board</h1>
+    <table>
+        <caption>IPL Team Performance</caption>
+        <thead>
+            <tr>
+                <th>Team</th>
+                <th>Played</th>
+                <th>Win</th>
+                <th>Losses</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td id="a">GT</td>
+                <td>22</td>
+                <td id="a">19</td>
+                <td>3</td>
+            </tr>
+            <tr>
+                <td id="b">KKR</td>
+                <td>22</td>
+                <td>16</td>
+                <td id="b">6</td>
+            </tr>
+            <tr>
+                <td>LSG</td>
+                <td>22</td>
+                <td>15</td>
+                <td>7</td>
+            </tr>
+            <tr>
+                <td id="b">DC</td>
+                <td>22</td>
+                <td>13</td>
+                <td id="b">9</td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td>Total</td>
+                <td>88</td>
+                <td>63</td>
+                <td>25</td>
+            </tr>
+        </tfoot>
+    </table>
+</body>
+
+</html>

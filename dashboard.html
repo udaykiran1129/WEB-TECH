@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Table</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #1b2a41;
+      color: #fff;
+    }
+    /* Header Bar */
+    .header {
+      background-color: #2f4c73;
+      padding: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+    .user {
+      font-size: 14px;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      background-color: #22395d;
+    }
+    .navbar a {
+      flex: 1;
+      padding: 14px;
+      text-align: center;
+      text-decoration: none;
+      color: #ccc;
+      font-weight: bold;
+    }
+    .navbar a:hover, .navbar a.active {
+      background-color: #1a2b47;
+      color: #fff;
+    }
+
+    /* Table Styling */
+    .content {
+      padding: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #2b3f5f;
+    }
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #3e587e;
+    }
+    th {
+      background-color: #22395d;
+      font-size: 14px;
+    }
+    td {
+      font-size: 13px;
+    }
+    .section-title {
+      background-color: #1a2b47;
+      font-weight: bold;
+      padding: 8px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    <h1>8IQ Dashboard</h1>
+    <div class="user">Virgil Pana ⚙️</div>
+  </div>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <a href="#" class="active">Dashboard</a>
+    <a href="#">Users</a>
+    <a href="#">Priority</a>
+    <a href="#">Collections</a>
+    <a href="#">Archived</a>
+    <a href="#">Deleted</a>
+    <a href="#">Trends</a>
+    <a href="#">Tasks</a>
+    <a href="#">Filters</a>
+    <a href="#">Stats</a>
+  </div>
+
+  <!-- Table Content -->
+  <div class="content">
+    <div class="section-title">March 2014</div>
+    <table>
+      <tr>
+        <th>Customer</th>
+        <th>Company</th>
+        <th>Contact</th>
+        <th>Address</th>
+        <th>Revenue</th>
+        <th>VAT</th>
+        <th>Total Price</th>
+        <th>Status</th>
+      </tr>
+      <tr>
+        <td>IBBP Apps</td>
+        <td>H&amp;R Real</td>
+        <td>Joshua O</td>
+        <td>276 Tremont Street, Boston, MA</td>
+        <td>$420,930</td>
+        <td>$12,834</td>
+        <td>$1,240,390</td>
+        <td>FINISHED</td>
+      </tr>
+      <tr>
+        <td>SRA - General</td>
+        <td>Great Wes</td>
+        <td>Eli Ahmad</td>
+        <td>1310 Mission Street, San Francisco</td>
+        <td>$312,840</td>
+        <td>$7,040</td>
+        <td>$312,840</td>
+        <td>WIP</td>
+      </tr>
+    </table>
+
+    <div class="section-title">April 2014</div>
+    <table>
+      <tr>
+        <td>IBBP Apps</td>
+        <td>Atco Ltd.</td>
+        <td>Mary Hica</td>
+        <td>4933 W. Craig Rd. Suite 291, Las Vegas</td>
+        <td>$845,948</td>
+        <td>$83,932</td>
+        <td>$1,082,220</td>
+        <td>FINISHED</td>
+      </tr>
+      <tr>
+        <td>eDiscovery</td>
+        <td>Ensign Ene</td>
+        <td>Garry Loc</td>
+        <td>Arlington VA 22204</td>
+        <td>$23,334</td>
+        <td>$4,983</td>
+        <td>$112,483</td>
+        <td>WIP</td>
+      </tr>
+    </table>
+
+    <div class="section-title">May 2014</div>
+    <table>
+      <tr>
+        <td>Accupure</td>
+        <td>Atco Ltd.</td>
+        <td>Mary Hica</td>
+        <td>4933 W. Craig Rd. Suite 291, Las Vegas</td>
+        <td>$845,948</td>
+        <td>$83,932</td>
+        <td>$1,082,220</td>
+        <td>FINISHED</td>
+      </tr>
+    </table>
+  </div>
+</body>
+</html>

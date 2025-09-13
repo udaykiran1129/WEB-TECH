@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Dashboard</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #1f2c46, #162132);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Top header */
+    table.header {
+      width: 100%;
+      background-color: #27496d;
+      border-collapse: collapse;
+      color: #f1f1f1;
+    }
+
+    table.header th {
+      padding: 10px;
+    }
+
+    table.header img {
+      height: 50px;
+    }
+
+    /* Navigation bar */
+    table.nav {
+      width: 100%;
+      background-color: #1b6ca8;
+      text-align: center;
+      border-collapse: collapse;
+    }
+
+    table.nav th {
+      padding: 12px;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+
+    table.nav th:hover {
+      background-color: #2196f3;
+      transform: scale(1.1);
+    }
+
+    /* Data table */
+    #t2 {
+      width: 95%;
+      margin: 20px auto;
+      border-collapse: collapse;
+      background-color: #22344d;
+      color: #e6e6e6;
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 0.95em;
+    }
+
+    #t2 th {
+      background-color: #1b6ca8;
+      color: #fff;
+      padding: 10px;
+      text-align: center;
+    }
+
+    #t2 td {
+      border: 1px solid #34495e;
+      padding: 10px;
+      text-align: center;
+    }
+
+    #t2 tr:nth-child(even) {
+      background-color: #2c3e50;
+    }
+
+    #t2 tr:hover {
+      background-color: #3b5370;
+    }
+
+    h2 {
+      text-align: center;
+      margin: 20px 0;
+      color: #f1f1f1;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Top header -->
+  <table class="header">
+    <tr>
+      <th><img src="product dashboard logo.jpg" alt="logo"></th>
+      <th style="text-align: right;">Virgil Pana</th>
+      <th style="text-align: right;"><i class="fa-solid fa-gear"></i></th>
+      <th><i class="fa-solid fa-power-off"></i></th>
+    </tr>
+  </table>
+
+  <!-- Navigation -->
+  <table class="nav">
+    <tr>
+      <th><i class="fa-solid fa-gauge"></i><br>Dashboard</th>
+      <th><i class="fa-solid fa-users"></i><br>Users</th>
+      <th><i class="fa-solid fa-flag"></i><br>Priority</th>
+      <th><i class="fa-solid fa-layer-group"></i><br>Collections</th>
+      <th><i class="fa-solid fa-box-archive"></i><br>Archived</th>
+      <th><i class="fa-solid fa-trash"></i><br>Deleted</th>
+      <th><i class="fa-solid fa-arrow-trend-up"></i><br>Trends</th>
+      <th><i class="fa-solid fa-clipboard-list"></i><br>Tasks</th>
+      <th><i class="fa-solid fa-filter"></i><br>Filters</th>
+      <th><i class="fa-solid fa-chart-line"></i><br>Stats</th>
+    </tr>
+  </table>
+
+  <h2>Sales Records</h2>
+
+  <!-- Data Table -->
+  <table id="t2" cellpadding="8" cellspacing="0">
+    <tr>
+      <th></th>
+      <th>Customer</th>
+      <th>Company</th>
+      <th>Contact</th>
+      <th>Address</th>
+      <th>Revenue</th>
+      <th>VAT</th>
+      <th>Total Price</th>
+      <th>Status</th>
+    </tr>
+    <tr>
+      <th rowspan="4">March 2014</th>
+      <td>BrightTech</td>
+      <td>Solaris Inc.</td>
+      <td>Alice</td>
+      <td>101 Elm Street, Seattle, WA</td>
+      <td>$60,500</td>
+      <td>$2,420</td>
+      <td>$62,920</td>
+      <td>Completed</td>
+    </tr>
+    <tr>
+      <td>NextPhase</td>
+      <td>Global Ventures</td>
+      <td>Bob</td>
+      <td>72 Pine Ave, Denver, CO</td>
+      <td>$91,000</td>
+      <td>$3,640</td>
+      <td>$94,640</td>
+      <td>Pending</td>
+    </tr>
+    <tr>
+      <td>CoreSystems</td>
+      <td>Urban Solutions</td>
+      <td>Claire</td>
+      <td>230 Maple Road, Austin, TX</td>
+      <td>$44,500</td>
+      <td>$1,780</td>
+      <td>$46,280</td>
+      <td>In Progress</td>
+    </tr>
+    <tr>
+      <td>AlphaWare</td>
+      <td>Startech Ltd.</td>
+      <td>David</td>
+      <td>154 Lakeview Dr, Boston, MA</td>
+      <td>$83,200</td>
+      <td>$3,330</td>
+      <td>$86,530</td>
+      <td>Completed</td>
+    </tr>
+    <tr>
+      <th rowspan="4">April 2014</th>
+      <td>GreenTech</td>
+      <td>Manulife</td>
+      <td>Ellen</td>
+      <td>42 River St, Miami, FL</td>
+      <td>$59,700</td>
+      <td>$2,390</td>
+      <td>$62,090</td>
+      <td>Completed</td>
+    </tr>
+    <tr>
+      <td>BlueWave</td>
+      <td>Fortis Inc.</td>
+      <td>Frank</td>
+      <td>78 Ocean Blvd, San Diego, CA</td>
+      <td>$38,900</td>
+      <td>$1,556</td>
+      <td>$40,456</td>
+      <td>Pending</td>
+    </tr>
+    <tr>
+      <td>Bright Solutions</td>
+      <td>CC Imperial</td>
+      <td>Grace</td>
+      <td>90 Sunset Rd, Chicago, IL</td>
+      <td>$108,500</td>
+      <td>$4,340</td>
+      <td>$112,840</td>
+      <td>Completed</td>
+    </tr>
+    <tr>
+      <td>UrbanEdge</td>
+      <td>Atco Ltd.</td>
+      <td>Helen</td>
+      <td>276 Hillcrest, Seattle, WA</td>
+      <td>$70,400</td>
+      <td>$2,816</td>
+      <td>$73,216</td>
+      <td>Cancelled</td>
+    </tr>
+    <tr>
+      <th rowspan="4">May 2014</th>
+      <td>Nova Innovations</td>
+      <td>Great West</td>
+      <td>Ian</td>
+      <td>15 Oak Lane, New York, NY</td>
+      <td>$81,000</td>
+      <td>$3,240</td>
+      <td>$84,240</td>
+      <td>Completed</td>
+    </tr>
+    <tr>
+      <td>VisionX</td>
+      <td>Fording Fit</td>
+      <td>Julia</td>
+      <td>445 Bridge St, Phoenix, AZ</td>
+      <td>$46,000</td>
+      <td>$1,840</td>
+      <td>$47,840</td>
+      <td>Pending</td>
+    </tr>
+    <tr>
+      <td>CoreLink</td>
+      <td>Urban Tech</td>
+      <td>Kevin</td>
+      <td>82 River Rd, Portland, OR</td>
+      <td>$98,300</td>
+      <td>$3,933</td>
+      <td>$102,233</td>
+      <td>Completed</td>
+    </tr>
+    <tr>
+      <td>DataEdge</td>
+      <td>NextEra</td>
+      <td>Lindsey</td>
+      <td>220 Broadway, San Francisco, CA</td>
+      <td>$57,600</td>
+      <td>$2,304</td>
+      <td>$59,904</td>
+      <td>In Progress</td>
+    </tr>
+  </table>
+</body>
+
+</html>

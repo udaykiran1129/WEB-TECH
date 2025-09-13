@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>
+      pricing-table
+    </title>
+    <style>
+      body
+      {
+        font-family: 'Segoe UI';
+        background-color: #f2f6fc;
+        margin:0;
+        padding:50px;
+        display:flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+      }
+      .pricing-table
+      {
+        display: flex;
+        gap: 20px;
+
+      }
+      .card
+      {
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        text-align: center;
+        padding: 30px 20px;
+        width: 280px;
+      }
+      img
+      {
+        width: 280px;
+        height: 200px;
+        border-radius: 10px;
+        object-fit: cover;
+      }
+      .card h2 {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 600;
+    }
+     .card h4 
+     {
+       margin: 5px 0 20px;
+       font-weight: normal;
+       color: #888;
+    }
+    .price {
+      font-size: 28px;
+      font-weight: bold;
+    }
+    .features {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0;
+    }
+    
+    .button {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 30px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #fff;
+      
+    }
+    .personal .button {
+      background: #7e63c7;
+    }
+
+    .business .button {
+      background: #ff6a4d;
+    }
+    .enterprise .button {
+      background: #7e63c7;
+    }
+    .personal .price
+     { 
+      color: #7e63c7; 
+    }
+    .business .price 
+    { 
+      color: #ff6a4d;
+    }
+    .enterprise .price 
+    { 
+      color: #7e63c7;
+    }
+
+    </style>
+  </head>
+  <body>
+    <div class="pricing-table">
+      <div class="card personal">
+        <h2>Personal</h2>
+        <h4>We Think Ahead</h4>
+        <div class="price">$29<span>/month</span></div>
+        <ul class="features">
+          <li>Mobile-Optimized</li>
+          <li>Free Custom Domain</li>
+          <li>Best Web Hosting</li>
+          <li>Outstanding Support Team</li>
+          <li>Our Happy Customers</li>
+        </ul>
+        <img src="photo1.png" class="img">
+        <a href="https://www.wix.com/" class="button" target="_blank">Read More</a>
+      </div>
+      <div class="card business">
+        <h2>Business</h2>
+        <h4>Special Offer</h4>
+        <div class ="price">$38<span>/month</span></div>
+        <ul class="features">
+          <li>Mobile-Optimized</li>
+          <li>Free Custom Domain</li>
+          <li>Best Web Hosting</li>
+          <li>Outstanding Support Team</li>
+          <li>Our Happy Customers</li>
+        </ul>
+        <img src="photo2.png" class="img">
+        <a href="https://www.bluehost.com/" class="button" target="_blank">Read More</a>
+      </div>
+      <div class="card enterprise">
+        <h2>Enterprise</h2>
+        <h4>Our Best Solution</h4>
+        <div class="price">$75 <span>/month</span></div>
+        <ul class="features">
+          <li>Mobile-Optimized</li>
+          <li>Free Custom Domain</li>
+          <li>Best Web Hosting</li>
+          <li>Outstanding Support Team</li>
+          <li>Our Happy Customers</li>
+
+        </ul>
+        <img src="photo4.png" class="img">
+        <a href="https://aws.amazon.com/websites/" class="button" target="_blank">Read More</a>
+      </div>
+
+
+      
+
+      
+    </div>
+  </body>
+</html>

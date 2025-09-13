@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CUSTOMER FEEDBACK FORM</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      color: #2c3e50;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #fff;
+      font-weight: 700;
+      margin-bottom: 25px;
+      letter-spacing: 2px;
+      text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    form {
+      max-width: 900px;
+      margin: 0 auto 20px auto;
+      background: #ffffff;
+      padding: 25px 40px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    label {
+      display: inline-block;
+      font-weight: 600;
+      margin: 10px 0 8px;
+      color: #34495e;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 6px;
+      border: 1.8px solid #b2bec3;
+      font-size: 14px;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #6c5ce7;
+      box-shadow: 0 0 5px #a29bfe;
+      outline: none;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 30px;
+      margin-bottom: 30px;
+    }
+
+    th,
+    td {
+      border: 1px solid #dfe6e9;
+      padding: 12px 15px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #6c5ce7;
+      color: #fff;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f7f9fb;
+    }
+
+    tr:hover {
+      background-color: #e3f2fd;
+    }
+
+    textarea {
+      min-height: 100px;
+    }
+
+    button {
+      display: block;
+      background-color: #0984e3;
+      color: #fff;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 25px;
+      font-size: 16px;
+      font-weight: bold;
+      margin: 20px auto 0;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+
+    button:hover {
+      background-color: #0652dd;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+
+<body>
+  <h1>CUSTOMER FEEDBACK FORM</h1>
+
+  <form>
+    <label for="Name">Name:</label>
+    <input type="text" name="Name" id="Name" placeholder="Enter your name">
+
+    <label for="Gender">Gender:</label>
+    <input type="text" name="Gender" id="Gender" placeholder="Enter your gender">
+
+    <label for="age">Age:</label>
+    <input type="number" name="age" id="age" placeholder="Enter your age">
+
+    <label for="Phone Number">Phone Number:</label>
+    <input type="number" name="Phone Number" id="Phone Number" placeholder="Enter your phone number">
+
+    <p><strong>Please rate the following statements:</strong></p>
+    <table>
+      <tr>
+        <th></th>
+        <th>Strongly Disagree</th>
+        <th>Disagree</th>
+        <th>Neutral</th>
+        <th>Agree</th>
+        <th>Strongly Agree</th>
+      </tr>
+      <tr>
+        <td>I feel satisfied with the product overall</td>
+        <td><input type="radio" name="q1"></td>
+        <td><input type="radio" name="q1"></td>
+        <td><input type="radio" name="q1"></td>
+        <td><input type="radio" name="q1"></td>
+        <td><input type="radio" name="q1"></td>
+      </tr>
+      <tr>
+        <td>The quality of our product is excellent</td>
+        <td><input type="radio" name="q2"></td>
+        <td><input type="radio" name="q2"></td>
+        <td><input type="radio" name="q2"></td>
+        <td><input type="radio" name="q2"></td>
+        <td><input type="radio" name="q2"></td>
+      </tr>
+      <tr>
+        <td>The product met my needs and expectations</td>
+        <td><input type="radio" name="q3"></td>
+        <td><input type="radio" name="q3"></td>
+        <td><input type="radio" name="q3"></td>
+        <td><input type="radio" name="q3"></td>
+        <td><input type="radio" name="q3"></td>
+      </tr>
+      <tr>
+        <td>I find the product/service easy to use</td>
+        <td><input type="radio" name="q4"></td>
+        <td><input type="radio" name="q4"></td>
+        <td><input type="radio" name="q4"></td>
+        <td><input type="radio" name="q4"></td>
+        <td><input type="radio" name="q4"></td>
+      </tr>
+    </table>
+
+    <label for="comments"><strong>Which areas do you believe require improvement?</strong></label>
+    <textarea id="comments" name="comments" placeholder="Your suggestions..."></textarea>
+
+    <button type="submit">Submit Feedback</button>
+  </form>
+</body>
+
+</html>

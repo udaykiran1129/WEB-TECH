@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Review and Submission Form</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: rgb(211, 203, 210);
+            color: rgb(41, 39, 39);
+            padding: 1px 30px 30px 30px;
+            max-width: 750px;
+            margin: 20px auto;
+        }
+
+        h1{
+            background-color: rgb(229, 236, 150);
+            
+        }
+        h2,
+        h3 {
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: xx-large;
+            text-align: center;
+            color: #dc471ecf;
+        }
+
+        h2 {
+            color: #070d14;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #dfe3e8;
+            margin: 40px 0;
+        }
+
+        form {
+            margin-top: 20px;
+            background-color: #f0f2f5;
+            padding: 25px;
+            border-radius: 5px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            font-size: 1em;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        button {
+            display: inline-block;
+            background-color: #039aff;
+            color: #1b0d0d;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Movie Review</h1>
+
+    <article>
+        <h2>Review: ANIMAL </h2>
+
+        <h3>Synopsis</h3>
+       <p>
+        Animal revolves around the strained relationship between a powerful father and his emotionally starved son.
+
+The son grows up craving love and approval, but his father remains distant and strict.
+
+As he becomes an adult, the son transforms into a fierce and ruthless man.
+
+A sudden attack on his family forces him to return home and face enemies.
+
+In this journey, his bond with his father is tested through violence and emotions.
+
+The film explores love, anger, loyalty, and the price of being an "animal" in relationships
+       </p>
+        <h3>Our Rating</h3>
+        <p>★★★★☆</p>
+    </article>
+
+    <hr>
+
+    <h2>Leave Your Review for ANIMAL</h2>
+
+    <form action="" method="">
+
+        <p>
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="user_name" required>
+        </p>
+
+        <p>
+            <label for="rating">Rating:</label>
+            <select id="rating" name="user_rating">
+                <option value="5">★★★★★ (Excellent)</option>
+                <option value="4">★★★★☆ (Great)</option>
+                <option value="3">★★★☆☆ (Good)</option>
+                <option value="2">★★☆☆☆ (Fair)</option>
+                <option value="1">★☆☆☆☆ (Poor)</option>
+            </select>
+        </p>
+
+        <p>
+            <label for="comment">Review:</label>
+            <textarea id="comment" name="user_comment" rows="6" required></textarea>
+        </p>
+
+        <p>
+            <button type="submit">Submit</button>
+        </p>
+
+    </form>
+
+</body>
+
+</html>
